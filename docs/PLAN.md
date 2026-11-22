@@ -1,7 +1,7 @@
 # Suunnitelma: kaksinpelattava yhteistyö-palikkapeli (selain, canvas)
 
 ## Konteksti
-Tehdään selaimessa toimiva tetris-tyyppinen yhteistyöpeli kahdelle pelaajalle, jotka pelaavat samalla näppäimistöllä. Pelaajilla on yhteinen, alkuperäistä isompi kenttä. Kummallakin on oma putoava palikka, ja palikat voivat törmätä toisiinsa ja työntää toisiaan.
+Tehdään selaimessa toimiva blocks-tyyppinen yhteistyöpeli kahdelle pelaajalle, jotka pelaavat samalla näppäimistöllä. Pelaajilla on yhteinen, alkuperäistä isompi kenttä. Kummallakin on oma putoava palikka, ja palikat voivat törmätä toisiinsa ja työntää toisiaan.
 
 Tekniset vaatimukset:
 - Peli piirretään canvasiin.
@@ -17,7 +17,7 @@ Valinnat:
 
 ## Hakemistorakenne
 ```
-├── index.html              # canvas + <script src="dist/tetris.js">
+├── index.html              # canvas + <script src="dist/blocks.js">
 ├── package.json            # scripts: dev, build, test, typecheck, lint
 ├── tsconfig.json           # strict
 ├── eslint.config.js        # max-lines-per-function: 40 (yläraja, ei tavoite)
@@ -30,7 +30,7 @@ Valinnat:
 │   ├── render/             # asettelu ja canvas-piirto
 │   └── main.ts             # requestAnimationFrame-silmukka
 ├── tests/                  # vastaa src-rakennetta
-└── dist/tetris.js          # build-tulos (IIFE)
+└── dist/blocks.js          # build-tulos (IIFE)
 ```
 
 `core/` ja `game/` ovat puhtaita funktioita, jotka saavat tilan ja palauttavat uuden tilan. Ne eivät käytä DOMia, kelloa tai globaalia satunnaisuutta, joten niiden testaaminen on helppoa. DOMia käyttävät vain `input/keyboard.ts`, `render/` ja `main.ts`.
@@ -76,5 +76,5 @@ Valinnat:
 
 ## Varmistus
 - `npm test`, `npm run typecheck` ja `npm run lint` menevät läpi.
-- `npm run build` tuottaa yhden tiedoston `dist/tetris.js`.
+- `npm run build` tuottaa yhden tiedoston `dist/blocks.js`.
 - `index.html` avataan selaimessa ja pelin toiminta tarkistetaan käsin.

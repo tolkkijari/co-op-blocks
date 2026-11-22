@@ -70,6 +70,19 @@ describe('drawHud', () => {
     expect(texts).toContain('Left player next');
     expect(texts).toContain('Right player next');
   });
+
+  it('shows the controls on the start screen but not while playing', () => {
+    const playing = playingState(4, 3, null);
+    const ready = new FakeContext();
+    drawHud(ready, { ...playing, status: 'ready' }, layout);
+    const readyTexts = ready.callsNamed('fillText').map((call) => call.args[0]);
+    expect(readyTexts).toContain('Q   hard drop');
+    expect(readyTexts).toContain('U   hard drop');
+
+    const during = new FakeContext();
+    drawHud(during, playing, layout);
+    expect(during.callsNamed('fillText').map((call) => call.args[0])).not.toContain('Q   hard drop');
+  });
 });
 
 describe('renderGame', () => {
