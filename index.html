@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Co-op Blocks</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #101018;
+        color: #cccccc;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+      }
+      .controls {
+        display: flex;
+        gap: 48px;
+        font-size: 14px;
+      }
+      .controls b {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas id="game"></canvas>
+      <div class="controls">
+        <div><b>Left player:</b> A / D move · W rotate · S soft drop · Q hard drop</div>
+        <div><b>Right player:</b> J / L move · I rotate · K soft drop · U hard drop</div>
+      </div>
+    </main>
+    <script src="dist/tetris.js"></script>
+  </body>
+</html>
